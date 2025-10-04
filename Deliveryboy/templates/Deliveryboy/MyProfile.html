@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+</head>
+<body>
+    <table align="center" border="2">
+        <tr>
+            <td colspan="2"><img src="{{dlvrydata.deliveryboy_photo.url}}" width="200px" height="200px" alt=""></td>
+        </tr>
+
+        <tr>
+            <td>Name</td>
+            <td>{{dlvrydata.deliveryboy_name}}</td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td>{{dlvrydata.deliveryboy_email}}</td>
+        </tr>
+        <tr>
+            <td>Contact</td>
+            <td>{{dlvrydata.deliveryboy_contact}}</td>
+
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td>{{dlvrydata.deliveryboy_address}}</td>
+        </tr>
+        <tr>
+            <td>District</td>
+            <td>{{dlvrydata.place.district.district_name}}</td>
+        </tr>
+        <tr>
+            <td>Place</td>
+            <td>{{dlvrydata.place.place_name}}</td>
+        </tr>
+        <tr>
+            <td><a href="{% url 'Deliveryboy:editprofile' %}">Edit Profile</a>
+            <td><a href="{% url 'Deliveryboy:changepwd' %}">Change Password</a></td></td>
+        </tr>
+    </table>
+    
+</body>
+</html>

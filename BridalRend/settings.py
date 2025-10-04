@@ -39,6 +39,11 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'Basics',
     'Admin',
+    'Guest',
+    'Shopkeeper',
+    'Customer',
+    'Deliveryboy',
+    'mathfilters',
 ]
 
 MIDDLEWARE = [

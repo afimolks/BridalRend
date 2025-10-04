@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomePage</title>
+</head>
+<body>
+    <h3 align="center">Shopkeeper Page</h3>
+    <form action="" method="post">
+        {% csrf_token %}
+    <table>
+    <tr>
+        <td><a href="{% url 'Shopkeeper:myprofile' %}">My Profile</a></td>
+    </tr>
+    </table>
+    </form>
+    
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Shopkeeper:homepage' %}"
+</script>
+{% endif %}

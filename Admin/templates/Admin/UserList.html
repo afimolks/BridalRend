@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Users</title>
+</head>
+<body>
+    <table border="1" align="center">
+        <tr>
+            <td>Sl No</td>
+            <td>User Name</td>
+            <td>Email</td>
+            <td>Mobile No</td>
+            <td>Address</td>
+            <td>Gender</td>
+            <td>Photo</td>
+            <td>District</td>
+            <td>Place</td>
+            <td>Password</td>
+        </tr>
+        {% for i in usr_data %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.user_name}}</td>
+            <td>{{i.user_email}}</td>
+            <td>{{i.user_contact}}</td>
+            <td>{{i.user_address}}</td>
+            <td>{{i.user_gender}}</td>
+            <td>{{i.user_photo}}</td>
+            <td>{{i.place.district.district_name}}</td>
+            <td>{{i.place.place_name}}</td>
+            <td>{{i.user_password}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+</body>
+</html>

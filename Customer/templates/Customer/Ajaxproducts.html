@@ -1,0 +1,25 @@
+<table border="1">
+        <tr>
+            <td>SL NO</td>
+            <td>Name</td>
+            <td>Photo</td>
+            <td>Price</td>
+            <td>Description</td>
+            <td>Categories</td>
+            <td>Subcategories</td>
+            <td>Action</td>
+        </tr>
+        {% for i in data %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.product_name}}</td>
+            <td><img src="{{i.product_photo.url}}" width="200px" height="200px" alt=""></td>
+            <td>{{i.product_price}}</td>
+            <td>{{i.product_description}}</td>
+            <td>{{i.subcategory.category.category_name}}</td>
+            <td>{{i.subcategory.subcategory_name}}</td>
+            <td><a href="">Add to Cart</a>
+            <a href="{% url 'Customer:viewmore' i.id %}">View more pages</a></td>
+        </tr>
+        {% endfor%}
+    </table>

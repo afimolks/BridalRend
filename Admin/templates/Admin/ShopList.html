@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Users</title>
+</head>
+<body>
+    <h1 align="center">New Shop</h1>
+    <table border="1" align="center">
+        <tr>
+            <td>Sl No</td>
+            <td>Shop Name</td>
+            <td>Email</td>
+            <td>Mobile No</td>
+            <td>Address</td>
+            <td>Photo</td>
+            <td>Proof</td>
+            <td>District</td>
+            <td>Place</td>
+            <td>Password</td>
+            <td>Action</td>
+        </tr>
+        {% for i in shop_datanew %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.shop_name}}</td>
+            <td>{{i.shop_email}}</td>
+            <td>{{i.shop_contact}}</td>
+            <td>{{i.shop_address}}</td>
+            <td>{{i.shop_photo}}</td>
+            <td>{{i.shop_proof}}</td>
+            <td>{{i.place.district.district_name}}</td>                        
+            <td>{{i.place.place_name}}</td>
+            <td>{{i.shop_password}}</td>
+            <td><a href="{% url 'Admin:acceptshop' i.id %}">Accept</a>
+            <a href="{% url 'Admin:rejectshop' i.id %}">Reject</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <h1 align="center">Verified Shop</h1>
+    <table border="1" align="center">
+        <tr>
+            <td>Sl No</td>
+            <td>Shop Name</td>
+            <td>Email</td>
+            <td>Mobile No</td>
+            <td>Address</td>
+            <td>Photo</td>
+            <td>Proof</td>
+            <td>District</td>
+            <td>Place</td>
+            <td>Password</td>
+            <td>Action</td>
+        </tr>
+        {% for i in shop_dataver %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.shop_name}}</td>
+            <td>{{i.shop_email}}</td>
+            <td>{{i.shop_contact}}</td>
+            <td>{{i.shop_address}}</td>
+            <td>{{i.shop_photo}}</td>
+            <td>{{i.shop_proof}}</td>
+            <td>{{i.place.district.district_name}}</td>                        
+            <td>{{i.place.place_name}}</td>
+            <td>{{i.shop_password}}</td>
+            <td><a href="{% url 'Admin:acceptshop' i.id %}">Accept</a>
+            <a href="">Reject</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <br>
+    <h1 align="center">Rejected Shop</h1>
+    <table border="1" align="center">
+        <tr>
+            <td>Sl No</td>
+            <td>Shop Name</td>
+            <td>Email</td>
+            <td>Mobile No</td>
+            <td>Address</td>
+            <td>Photo</td>
+            <td>Proof</td>
+            <td>District</td>
+            <td>Place</td>
+            <td>Password</td>
+            <td>Action</td>
+        </tr>
+        {% for i in shop_datarej %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.shop_name}}</td>
+            <td>{{i.shop_email}}</td>
+            <td>{{i.shop_contact}}</td>
+            <td>{{i.shop_address}}</td>
+            <td>{{i.shop_photo}}</td>
+            <td>{{i.shop_proof}}</td>
+            <td>{{i.place.district.district_name}}</td>                        
+            <td>{{i.place.place_name}}</td>
+            <td>{{i.shop_password}}</td>
+            <td><a href="{% url 'Admin:acceptshop' i.id %}">Accept</a>
+            <a href="">Reject</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Admin:shoplist' %}"
+</script>
+{% endif %}

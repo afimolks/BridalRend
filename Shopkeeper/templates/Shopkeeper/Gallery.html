@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galley</title>
+</head>
+<body>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table align="center" border="1">
+            <tr>
+                <td>Files</td>
+                <td><input type="file" name="txt_files" id=""></td>
+            </tr>
+            <tr>
+               
+                <td colspan="2" align="center"><input type="submit" value="Submit" name="Submit"></td>
+            </tr>
+        </table>
+    </form>
+    <br><br>
+    <table border="1">
+        <tr>
+            <td>SL NO</td>
+            <td>Files</td>
+            <td>Action</td>
+        </tr>
+        {% for i in gal %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td><img src="{{i.gallery_file.url}}" width="200px" height="200px" alt=""></td>
+            <td><a href="{% url 'Shopkeeper:deletegallery' i.id pid %}">delete</a></td>
+
+        </tr>
+        {% endfor %}
+    </table>
+    
+</body>
+</html>

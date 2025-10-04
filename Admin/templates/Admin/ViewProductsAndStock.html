@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViewProductsAndStock</title>
+</head>
+<body>
+    <br><br><br>
+    <table border="1" align="center">
+        <h3 align="center
+        ">Products and Stock</h3>
+        <tr>
+            <td>SL NO</td>
+            <td>Product</td>
+            <td>Photo</td>
+            <td>Price</td>
+            <td>Stock</td>
+            <td>Stock date</td>
+        </tr>
+        {% for i in stockdata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.product.product_name}}</td>
+            <td><img src="{{i.product.product_photo.url}}" width="200px" height="200px" alt=""></td>
+            <td>{{i.product.product_price}}</td>
+            <td>{{i.stock_count}}</td>
+            <td>{{i.stock_date}}</td>   
+        {% endfor %}
+        </tr>
+        </table>            
+
+</body>
+</html>

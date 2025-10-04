@@ -1,6 +1,13 @@
 from django.shortcuts import render,redirect
 from Admin.models import *
+from Guest.models import *
+from Deliveryboy.models import *
+from Shopkeeper.models import *
+from Customer.models import *
 # Create your views here.
+
+def homepage(request):
+    return render(request,'Admin/Homepage.html')
 
 def admin(request):
     admindata=tbl_admin.objects.all()
@@ -76,6 +83,7 @@ def del_place(request,did):
 def upd_place(request,uid):
     placedata=tbl_place.objects.all()
     updateplace=tbl_place.objects.get(id=uid)
+    d_data=tbl_district.objects.all()
     if request.method=='POST':
         disname=tbl_district.objects.get(id=request.POST.get('selplace'))
         place=request.POST.get('txt_place')
@@ -84,7 +92,7 @@ def upd_place(request,uid):
         updateplace.save()
         return render(request,'Admin/Place.html',{'msg':"Updated Successfully"})
     else:
-        return render(request,'Admin/Place.html',{'placedata':placedata,'updateplace':updateplace})
+        return render(request,'Admin/Place.html',{'d_data':d_data,'placedata':placedata,'updateplace':updateplace})
                                                  
 def category(request):
     cat_data=tbl_category.objects.all()
@@ -140,10 +148,65 @@ def upd_subcat(request,uid):
     else:
         return render(request,'Admin/Subcategory.html',{'cat':cat,'update_subcat':update_subcat,'subcat_data':cats})
 
+def userlist(request):
+    usr_data=tbl_user.objects.all()
+    disdata=tbl_district.objects.all()
+    place=tbl_place.objects.all()
+    return render(request,'Admin/UserList.html',{'usr_data':usr_data,'disdata':disdata,'place':place})
 
+def shoplist(request):
+    shp_datanew=tbl_shop.objects.filter(shop_status=0)
+    shp_dataver=tbl_shop.objects.filter(shop_status=1)
+    shp_datarej=tbl_shop.objects.filter(shop_status=2)
+    return render(request,'Admin/ShopList.html',{'shop_datanew':shp_datanew,'shop_dataver':shp_dataver,'shop_datarejnew':shp_datarej})
 
+def acceptshop(request,aid):
+    data=tbl_shop.objects.get(id=aid)
+    data.shop_status=1
+    data.save()
+    return render(request,'Admin/ShopList.html',{'msg':"Shop Verified"})
 
+def rejectshop(request,rid):
+    data=tbl_shop.objects.get(id=rid)
+    data.shop_status=2
+    data.save()
+    return render(request,'Admin/ShopList.html',{'msg':"Shop Rejected"})
 
+def deliveryboylist(request):
+    db_datanew=tbl_deliveryboy.objects.filter(deliveryboy_status=0)
+    db_dataver=tbl_deliveryboy.objects.filter(deliveryboy_status=1)
+    db_datarej=tbl_deliveryboy.objects.filter(deliveryboy_status=2)
+    return render(request,'Admin/DeliveryboyList.html',{'db_datanew':db_datanew,'db_dataver':db_dataver,'db_datarej':db_datarej})
 
+def acceptdeliveryboy(request,aid):
+    data=tbl_deliveryboy.objects.get(id=aid)
+    data.deliveryboy_status=1
+    data.save()
+    return render(request,'Admin/DeliveryboyList.html',{'msg':"Employee Verified"})
+
+def rejectdeliveryboy(request,rid):
+    data=tbl_deliveryboy.objects.get(id=rid)
+    data.deliveryboy_status=2
+    data.save()
+    return render(request,'Admin/DeliveryboyList.html',{'msg':"Employee Rejected"}) 
+
+def viewcomplaint(request):
+    comdata=tbl_complaint.objects.all()
+    return render(request,'Admin/ViewComplaint.html',{'comdata':comdata})
+
+def reply(request,rid):
+    editreply=tbl_complaint.objects.get(id=rid)
+    if request.method=='POST':
+        reply=request.POST.get('txt_reply')
+        editreply.complaint_reply=reply
+        editreply.complaint_status=1
+        editreply.save()
+        return render(request,'Admin/Reply.html',{'msg':"updated"})
+    else:
+        return render(request,'Admin/Reply.html',{'editreply':editreply})
     
+def viewstock(request):
+    stockdata=tbl_stock.objects.all()
+    return render(request,'Admin/ViewProductsAndStock.html',{'stockdata':stockdata})   
+
 

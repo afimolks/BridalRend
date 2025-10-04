@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>viewmore</title>
+</head>
+<body>
+    <table border="1" align="center">
+       
+        <h3>Products</h3>
+        <tr>
+            
+            <td colspan="2"><img src="{{product.product_photo.url}}" width="200px" height="200px" alt=""></td>
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td>{{product.product_name}}</td>
+        </tr>
+        <tr>
+            <td>Price</td>
+            <td>{{product.product_price}}</td>
+        </tr>
+        <tr>
+            <td>Description</td>
+            <td>{{product.product_description}}</td>
+        </tr>
+        <tr>
+            <td>Categories</td>
+            <td>{{product.subcategory.category.category_name}}</td>
+        </tr>
+        <tr>
+            <td>Subcategories</td>
+            <td>{{product.subcategory.subcategory_name}}</td>
+        </tr>
+    </table>
+    <br><br>
+    <h3>Gallery</h3>
+    <table>
+        <tr>
+            {% for i in a %}
+            <td>{{i.product.product_name}}</td>
+            <td><img src="{{i.gallery_file.url}}" width="200px" height="200px" alt=""></td>
+            {% endfor %}
+        </tr>
+        <tr></tr>
+    </table>
+    
+</body>
+</html>

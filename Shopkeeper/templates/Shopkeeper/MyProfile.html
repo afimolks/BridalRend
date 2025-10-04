@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+</head>
+<body>
+    <table align="center" border="2">
+        <tr>
+            <td colspan="2"><img src="{{shopdata.shop_photo.url}}" width="200px" height="200px" alt=""></td>
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td>{{shopdata.shop_name}}</td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td>{{shopdata.shop_email}}</td>
+        </tr>
+        <tr>
+            <td>Contact</td>
+            <td>{{shopdata.shop_contact}}</td>
+
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td>{{shopdata.shop_address}}</td>
+        </tr>
+        <tr>
+            <td>District</td>
+            <td>{{shopdata.place.district.district_name}}</td>
+        </tr>
+        <tr>
+            <td>Place</td>
+            <td>{{shopdata.place.place_name}}</td>
+        </tr>
+        <tr>
+            <td><a href="{% url 'Shopkeeper:editprofile' %}">Edit Profile</a>
+            <td><a href="{% url 'Shopkeeper:changepwd' %}">Change Password</a></td></td>
+        </tr>
+    </table>
+    
+</body>
+</html>
